@@ -51,7 +51,11 @@ everything else is hand-maintained, and that is where nearly all drift lives.
   `covar_samp` returns 2.167 while `regr_sxy` returns 4.333,
   and `regr_sxx` returns 4.667 while `var_samp(x)` returns 2.333.
   These functions return the *sums* of squared deviations / deviation products
-  (`n * var_pop`, `n * covar_pop`), as in PostgreSQL.
+  over the non-`NULL` pairs, as in PostgreSQL.
+  `regr_sxy` always equals `regr_count * covar_pop`.
+  `regr_sxx` and `regr_syy` equal `regr_count * var_pop` only when no pair contains a `NULL`,
+  because `var_pop(x)` also sees the rows whose `y` is `NULL`
+  (amendment A10 in [`duckdb-functions-yaml-source.md`](duckdb-functions-yaml-source.md)).
   (The source JSON's own text for `regr_sxy`,
   "Returns the population covariance of input values",
   is also wrong — it is the population covariance *times n*;

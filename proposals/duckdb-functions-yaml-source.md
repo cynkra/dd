@@ -70,7 +70,8 @@ Two adjacent facts worth recording:
 ### 1.2 DuckDB
 
 The `functions.json` files are the *hand-maintained source*
-(64 files at current `main`):
+(38 files at `main` of 2026-07-29, the base of the prototype branches in §8,
+and 40 at `main` of 2026-11-27):
 
 * `src/function/{scalar,aggregate,window}/⟨category⟩/functions.json`
 * `extension/core_functions/{scalar,aggregate}/⟨category⟩/functions.json`
@@ -197,7 +198,7 @@ one more ~20-line filter.
    by script, then `emit-json` back, `cmp` byte-identical.
    The migration PR therefore shows: new YAML files,
    *zero* JSON changes, one CI job.
-   Reviewing it means reviewing the converter, not 64 files.
+   Reviewing it means reviewing the converter, not 38 files.
 2. Any transformation that would change JSON bytes
    (key reordering, `example` → `examples`, string → structured parameters)
    is deferred to a **noted amendment** (§5), each its own commit,
@@ -354,7 +355,8 @@ the JSON artifact is *normalized* rather than byte-preserved
 ("similar in spirit"), and reading YAML directly from
 `generate_functions.py`, as well as duckdb-spatial, stay out of scope.
 
-`krlmlr/duckdb` (four commits, reviewable independently):
+`krlmlr/duckdb` (five commits, reviewable independently:
+items 1 to 4 below, and a fifth that binds the `.gitattributes` diff driver of §9):
 
 1. `scripts/functions_yaml.py` (~170 lines, PyYAML only) with three
    subcommands:
