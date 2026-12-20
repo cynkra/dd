@@ -23,6 +23,9 @@ Every runnable inline example (461 of them) was executed on DuckDB 1.5.5
 with the same rendering the site generator uses
 (`SELECT ⟨example⟩::VARCHAR`, time zone `America/Los_Angeles`)
 and compared against the documented **Result**.
+The scripts, commands and outputs behind these numbers are in
+[`duckdb-web-docs-review/`](duckdb-web-docs-review/README.md),
+recovered from the session transcript and not re-run since.
 
 Headline numbers: of the 755 scalar/aggregate/macro names in the catalog,
 496 appear on the `sql/functions/` pages;
