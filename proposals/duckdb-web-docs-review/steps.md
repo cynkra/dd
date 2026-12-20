@@ -2,7 +2,11 @@
 
 Part of the [harness](README.md) behind [`../duckdb-web-docs-review.md`](../duckdb-web-docs-review.md).
 Each block is a command the session ran, recovered on 2026-12-20 from its transcript and not re-run since.
-The text is unchanged except for one substitution: the session's scratch directory reads `/path/to/scratch`.
+The text is unchanged except in two ways.
+The session's scratch directory reads `/path/to/scratch`.
+Steps 9, 14 and 15 show only the second half of their command:
+the first half patched a script in place, and that patch is applied in the script in this directory.
+The three commands that wrote or edited a script file are not numbered steps; a line marks where each happened.
 Times are UTC on 2026-07-28.
 
 ## 1. Extract v1.5.5 functions.json files to scratchpad
@@ -57,6 +61,8 @@ for f in glob.glob('/path/to/scratch/json155/**/functions.json', recursive=True)
 print(sorted(keys))
 "
 ```
+
+At 16:30:13, between the steps above and below, the session wrote [`extract.py`](extract.py) into the scratch directory.
 
 ## 4. Run extraction script
 
@@ -141,6 +147,9 @@ print([n for n in names if 'approx' in n])
 print([n for n in names if 'quantile' in n or n in ('median','mode','stddev','variance','mean')])
 "
 ```
+
+At 16:31:32, between the steps above and below, the session edited `extract.py`:
+the edit marks linked summary rows and adds the unlinked table rows whose first cell is a bare backticked signature.
 
 ## 8. Re-extract and classify missing functions by doc location
 
@@ -310,6 +319,8 @@ FROM (VALUES (1,2),(2,4),(4,5)) t(y,x)""").fetchall()
 print("var_samp(x), var_pop(x), regr_sxx, regr_syy, var_samp(y), var_pop(y), n:", r)
 EOF
 ```
+
+At 16:34:23, between the steps above and below, the session wrote [`verify_examples.py`](verify_examples.py) into the scratch directory.
 
 ## 13. Run example verification against engine
 

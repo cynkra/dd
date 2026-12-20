@@ -4,9 +4,9 @@ Part of the [harness](README.md) behind [`../duckdb-web-docs-review.md`](../duck
 Each block is the output of one step, recovered on 2026-12-20 from the session transcript and not reproduced since.
 The text is unchanged except that the shell's trailing `Shell cwd was reset` line is dropped
 and the session's scratch directory reads `/path/to/scratch`.
-The headings repeat those in [`steps.md`](steps.md).
+The headings carry the step numbers and titles of [`steps.md`](steps.md).
 
-## Extract v1.5.5 functions.json files to scratchpad
+## Step 1. Extract v1.5.5 functions.json files to scratchpad
 
 16:28:08.
 
@@ -14,7 +14,7 @@ The headings repeat those in [`steps.md`](steps.md).
 59
 ```
 
-## Dump duckdb_functions() catalog from 1.5.5 engine
+## Step 2. Dump duckdb_functions() catalog from 1.5.5 engine
 
 16:28:12.
 
@@ -24,7 +24,7 @@ The headings repeat those in [`steps.md`](steps.md).
 Counter({'scalar': 1464, 'aggregate': 1177, 'macro': 131, 'table': 127, 'pragma': 45, 'table_macro': 4})
 ```
 
-## Re-dump catalog with schema and internal flags
+## Step 5. Re-dump catalog with schema and internal flags
 
 16:30:32.
 
@@ -32,7 +32,7 @@ Counter({'scalar': 1464, 'aggregate': 1177, 'macro': 131, 'table': 127, 'pragma'
 Counter({('main', True): 2887, ('pg_catalog', True): 61})
 ```
 
-## Compute catalog functions missing from web function pages
+## Step 6. Compute catalog functions missing from web function pages
 
 16:30:40.
 
@@ -299,7 +299,7 @@ catalog scalar/agg/macro names: 755; on web pages: 496; missing: 259
   ~~~ ['scalar']
 ```
 
-## Fix alias parsing bugs and re-extract
+## Step 9. Fix alias parsing bugs and re-extract
 
 16:32:12.
 
@@ -310,7 +310,7 @@ json meta entries: 436
 dd documented names: 745 ; dd fun blocks: 628
 ```
 
-## Coverage, stale entries, and alias verification
+## Step 10. Coverage, stale entries, and alias verification
 
 16:32:37.
 
@@ -418,7 +418,7 @@ web 'Alias' claims not found as aliases in catalog/JSON:
   window_functions.md: dense_rank() -> alias `rank_dense`
 ```
 
-## Engine-verify suspicious alias claims
+## Step 11. Engine-verify suspicious alias claims
 
 16:33:20.
 
@@ -440,7 +440,7 @@ covar_samp vs regr_sxy: [(2.1666666666666665, 4.333333333333333)]
 ('weighted_avg', 'macro', None, None)
 ```
 
-## Verify regr_sxx/regr_syy semantics
+## Step 12. Verify regr_sxx/regr_syy semantics
 
 16:33:38.
 
@@ -448,7 +448,7 @@ covar_samp vs regr_sxy: [(2.1666666666666665, 4.333333333333333)]
 var_samp(x), var_pop(x), regr_sxx, regr_syy, var_samp(y), var_pop(y), n: [(2.3333333333333335, 1.5555555555555556, 4.666666666666667, 4.666666666666666, 2.333333333333333, 1.5555555555555554, 3)]
 ```
 
-## Re-run verification with LA timezone and relaxed equality
+## Step 15. Re-run verification with LA timezone and relaxed equality
 
 16:35:40.
 
@@ -577,7 +577,7 @@ Counter({'OK': 387, 'ERROR': 31, 'MISMATCH': 30})
   got: 1682
 ```
 
-## List all erroring web examples
+## Step 16. List all erroring web examples
 
 16:35:58.
 
@@ -677,7 +677,7 @@ Counter({'OK': 387, 'ERROR': 31, 'MISMATCH': 30})
   err: Binder Error: Function "repeat_row" is a table function but it was used as a scalar function. This function has to be called in a FROM clause (similar
 ```
 
-## Engine-verify timezone parts and count_if typing
+## Step 17. Engine-verify timezone parts and count_if typing
 
 16:36:39.
 
@@ -689,7 +689,7 @@ SELECT countif(true) -> [(1,)]
 SELECT count_if(x) FROM (VALUES (42)) t(x) -> ERR: Binder Error: No function matches the given name and argument types 'count_if(INTEGER)'. You might n
 ```
 
-## Engine-verify contested description claims
+## Step 19. Engine-verify contested description claims
 
 16:37:49.
 
@@ -717,7 +717,7 @@ date_sub trunc: [(1,)]
 952-```text
 ```
 
-## Full dd coverage gap vs 1.5.5 catalog
+## Step 21. Full dd coverage gap vs 1.5.5 catalog
 
 16:38:33.
 
@@ -729,7 +729,7 @@ non-collation gap: ['->>', 'array_to_json', 'current_date', 'current_localtime',
 dd names not in python catalog: ['col_description', 'dd-package', 'format_pg_type', 'format_type', 'has_any_column_privilege', 'has_column_privilege', 'has_database_privilege', 'has_foreign_data_wrapper_privilege', 'has_function_privilege', 'has_language_privilege', 'has_schema_privilege', 'has_sequence_privilege', 'has_server_privilege', 'has_table_privilege', 'has_tablespace_privilege', 'inet_client_addr', 'inet_client_port', 'inet_server_addr', 'inet_server_port', 'map_to_pg_oid', 'not-~~', 'not-~~*', 'obj_description', 'or-', 'or--or', 'pg_collation_is_visible', 'pg_conf_load_time', 'pg_conversion_is_visible', 'pg_function_is_visible', 'pg_get_constraintdef', 'pg_get_expr', 'pg_get_viewdef', 'pg_has_role', 'pg_is_other_temp_schema', 'pg_my_temp_schema', 'pg_opclass_is_visible', 'pg_operator_is_visible', 'pg_opfamily_is_visible', 'pg_postmaster_start_time', 'pg_size_pretty']
 ```
 
-## Verify map_extract, get_current_time, union.tag entry
+## Step 24. Verify map_extract, get_current_time, union.tag entry
 
 16:39:34.
 
@@ -749,7 +749,7 @@ SELECT list_intersect([1,2,3],[2,3,4]) -> [([2, 3],)]
 #### `union_extract(union, 'tag')`
 ```
 
-## Re-extract dd and build extension attribution map
+## Step 25. Re-extract dd and build extension attribution map
 
 19:44:28.
 
@@ -761,7 +761,7 @@ dd documented names: 1221 ; dd fun blocks: 1103
 [(None, 745), ('spatial', 164), ('icu', 144), ('json', 43), ('ducklake', 22), ('iceberg', 16), ('quack', 12), ('delta', 11), ('postgres_scanner', 10), ('inet', 9), ('mysql_scanner', 5), ('vss', 5), ('ui', 5), ('tpch', 4), ('tpcds', 4), ('autocomplete', 4), ('lance', 3), ('fts', 3), ('excel', 3), ('sqlite_scanner', 3), ('vortex', 2), ('unity_catalog', 2), ('avro', 1), ('aws', 1)]
 ```
 
-## Recompute dd-vs-web coverage both directions
+## Step 26. Recompute dd-vs-web coverage both directions
 
 19:44:50.
 
@@ -801,7 +801,7 @@ dd names with no mention anywhere under docs/current: 257
    vortex_scan
 ```
 
-## Verify closure of old gaps and spot-check extension pages
+## Step 27. Verify closure of old gaps and spot-check extension pages
 
 19:46:04.
 

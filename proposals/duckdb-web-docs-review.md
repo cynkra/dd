@@ -9,29 +9,31 @@ against two references:
   (`duckdb_functions()`, Python package 1.5.5,
   which statically bundles the `core_functions`, `icu` and `json` extensions), and
 * the `functions.json` metadata in the DuckDB 1.5.5 sources
-  (59 files at tag `v1.5.5`, commit `d8cdaa33fd`),
+  (33 files at tag `v1.5.5`, commit `d8cdaa33fd`),
   which is what both `dd` and the generated parts of the website consume.
 
 Method: all 30 pages under `docs/current/sql/functions/` were parsed into
 structured entries (594 detail blocks, 830 summary-table rows),
 joined against the catalog (901 distinct `main`-schema function names),
 the JSON metadata (436 flattened entries) and the `dd` package
-(1103 generated stubs, 1221 documented names including aliases,
+(1103 generated stubs, 1221 documented names, counted as the `\alias` entries under `man/`,
+which include the package-level `dd` and `dd-package`,
 after [#28](https://github.com/cynkra/dd/pull/28) added the functions of
 DuckDB's core extensions; section 5 records the before/after).
-Every runnable inline example (461 of them) was executed on DuckDB 1.5.5
+Every runnable inline example (448 of them in the final run) was executed on DuckDB 1.5.5
 with the same rendering the site generator uses
 (`SELECT ⟨example⟩::VARCHAR`, time zone `America/Los_Angeles`)
 and compared against the documented **Result**.
 The scripts, commands and outputs behind these numbers are in
 [`duckdb-web-docs-review/`](duckdb-web-docs-review/README.md),
 recovered from the session transcript and not re-run since.
+This note first gave 461 examples, a figure no recovered output shows.
 
 Headline numbers: of the 755 scalar/aggregate/macro names in the catalog,
 496 appear on the `sql/functions/` pages;
 the rest are operators, collation entries, or functions documented elsewhere —
 minus the genuine gaps listed below.
-Of the 461 executed examples, 387 reproduce exactly,
+Of the 448 executed examples, 387 reproduce exactly,
 30 mismatch (about a third of those substantively),
 and 31 error (mostly examples that legitimately need context;
 five are genuine bugs).
@@ -53,7 +55,8 @@ everything else is hand-maintained, and that is where nearly all drift lives.
   These functions return the *sums* of squared deviations / deviation products
   over the non-`NULL` pairs, as in PostgreSQL.
   `regr_sxy` always equals `regr_count * covar_pop`.
-  `regr_sxx` and `regr_syy` equal `regr_count * var_pop` only when no pair contains a `NULL`,
+  `regr_sxx` and `regr_syy` are guaranteed to equal `regr_count * var_pop`
+  only when no row has exactly one of the two values `NULL`,
   because `var_pop(x)` also sees the rows whose `y` is `NULL`
   (amendment A10 in [`duckdb-functions-yaml-source.md`](duckdb-functions-yaml-source.md)).
   (The source JSON's own text for `regr_sxy`,
@@ -258,7 +261,7 @@ After the change, the direction of the comparison flips:
   and the deliberately dropped `__internal*` helpers.
 
 Sweeping *all* of `docs/current/` (not just the function pages)
-for the 1220 names `dd` now documents surfaces new website-side gaps —
+for the 1221 names `dd` now documents surfaces new website-side gaps —
 user-facing extension functions with no mention anywhere on duckdb.org:
 
 * **spatial** (`core_extensions/spatial/functions.md` omits them):
@@ -296,7 +299,7 @@ user-facing extension functions with no mention anywhere on duckdb.org:
 | Scalar/aggregate/macro names expected on function pages | 755 |
 | — present on `sql/functions/` pages | 496 |
 | — genuinely undocumented anywhere (§2) | ≈ 30 |
-| Inline examples executed on 1.5.5 | 461 |
+| Inline examples executed on 1.5.5 | 448 |
 | — reproduce exactly | 387 |
 | — substantive mismatches (§1) | ≈ 10 |
 | — broken examples (§1) | 5 |

@@ -297,7 +297,7 @@ Ordered; each is a separate, semantically-diffed change *after* migration:
   NULLs** — `var_pop(x)` sees rows where `y` is NULL,
   which the pairwise aggregate excludes
   (`regr_sxx = 0.67` vs `n * var_pop(x) = 1.5` on
-  `(1,2),(2,3),(2,3),(NULL,4),(4,NULL)`) —
+  `(1,2),(2,3),(2,3),(NULL,4),(4,NULL)`, read as `(y, x)`) —
   so those two were fixed on the branches directly, not queued.
   The corrected descriptions also state that the computation is
   numerically stable, verified against the Welford-style updates in
