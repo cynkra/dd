@@ -10,7 +10,7 @@ Lists DuckDB functions for integration in R's help system.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/krlmlr/dd}
+  \item \url{https://github.com/cynkra/dd}
   \item \url{https://cynkra.github.io/dd}
   \item Report bugs at \url{https://github.com/cynkra/dd/issues}
 }
@@ -26,7 +26,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item cynkra GmbH \email{mail@cynkra.com} (\href{https://ror.org/0335t7e62}{ROR}) [funder, copyright holder]
+  \item cynkra GmbH \email{mail@cynkra.com} (ROR: 0335t7e62, \verb{https://ror.org/0335t7e62}) [funder, copyright holder]
 }
 
 }
