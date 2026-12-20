@@ -6,7 +6,7 @@ The text is unchanged except in two ways.
 The session's scratch directory reads `/path/to/scratch`.
 Steps 9, 14 and 15 show only the second half of their command:
 the first half patched a script in place, and that patch is applied in the script in this directory.
-The three commands that wrote or edited a script file are not numbered steps; a line marks where each happened.
+The three file writes or edits that created and changed the scripts are not numbered steps; a line marks where each happened.
 Times are UTC on 2026-07-28.
 
 ## 1. Extract v1.5.5 functions.json files to scratchpad

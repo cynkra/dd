@@ -54,12 +54,15 @@ The paths are those of the session's container and are kept as recovered:
 
 ## Where the record and the review disagree
 
-- The review first said 461 examples were executed, and says 448 since 2026-12-20.
-  The three recovered runs of `verify_examples.py` count 455, 455 and 448 examples, and the last one is the run with 387, 30 and 31.
-  No recovered output shows 461.
 - The 496 names on the function pages come from step 6, which ran before the two parser fixes of steps 8 and 9.
   Step 10, after the fixes, counts 75 named functions missing from the pages under a narrower definition.
   The two counts were never reconciled, so 496 may be too low.
+
+Resolved on 2026-12-20:
+
+- The review first said 461 examples were executed, and says 448 now.
+  The three recovered runs of `verify_examples.py` count 455, 455 and 448 examples, and the last one is the run with 387, 30 and 31.
+  No recovered output shows 461.
 
 ## What is left out
 
